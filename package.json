@@ -10,7 +10,8 @@
     "api": "tsx server/index.ts",
     "import:latest": "tsx server/cli.ts",
     "import:dump": "tsx server/cli.ts",
-    "typecheck:server": "tsc -p tsconfig.server.json"
+    "typecheck:server": "tsc -p tsconfig.server.json",
+    "test": "tsx --test server/normalize.test.ts"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
