@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && tsc -p tsconfig.server.json && vite build",
     "preview": "vite preview",
     "api": "tsx server/index.ts",
     "import:latest": "tsx server/cli.ts",
-    "import:dump": "tsx server/cli.ts"
+    "import:dump": "tsx server/cli.ts",
+    "typecheck:server": "tsc -p tsconfig.server.json"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -29,6 +30,7 @@
     "@types/better-sqlite3": "^7.6.12",
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.0",
-    "tsx": "^4.19.2"
+    "tsx": "^4.19.2",
+    "@types/node": "^22.10.5"
   }
 }
