@@ -14,3 +14,10 @@
 @media(max-width:1050px){.sidebar{width:218px}.main-area{margin-left:218px}.content{padding-right:26px;padding-left:26px}.topbar{padding:0 26px}.hero-art{margin-right:0}}
 @media(max-width:760px){.sidebar{display:none}.main-area{margin-left:0}.topbar{height:60px;padding:0 16px;gap:10px}.mobile-menu{display:grid;flex:0 0 36px}.global-search{width:100%}.topbar-meta{display:none}.content{padding:23px 16px 20px}.hero{min-height:0;padding:24px 0}.hero-art{display:none}.hero h1{font-size:32px}.hero p{font-size:13px}.metrics{grid-template-columns:1fr}.metrics article{min-height:85px;padding:13px 16px}.metrics article+article{border-left:0;border-top:1px solid var(--border)}.section-heading{align-items:flex-start;flex-direction:column;gap:6px}.explore-grid{grid-template-columns:1fr}.explore-grid button:nth-child(odd){border-right:0}.explore-grid button:nth-child(n+2){border-top:1px solid var(--border)}.data-note{align-items:flex-start;flex-wrap:wrap}.data-note a{margin-left:33px}footer{flex-direction:column;line-height:1.5}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Český kontext je označen vlajkou; nejde o státní logo ani znak. */
+.country-context{display:inline-flex;align-items:center;gap:7px}
+.country-context img{width:18px;height:12px;display:block;border:1px solid rgba(21,36,58,.12);border-radius:1px}
+@media(max-width:760px){
+  .sidebar.is-open{display:flex;width:min(290px,86vw);box-shadow:18px 0 48px rgba(21,36,58,.18)}
+}
