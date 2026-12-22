@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Activity, ArrowRight, Bell, BookOpen, Building2, ChartNoAxesCombined, CircleHelp, Database, FileSearch, FileText, Landmark, Menu, Search, ShieldCheck } from "lucide-react";
 
 const navigation = [
@@ -24,15 +24,32 @@ function Brand() {
 export default function App() {
   const [active, setActive] = useState("Přehled");
   const [query, setQuery] = useState("");
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onShortcut = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        searchRef.current?.focus();
+      }
+      if (event.key === "Escape") {
+        searchRef.current?.blur();
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onShortcut);
+    return () => window.removeEventListener("keydown", onShortcut);
+  }, []);
 
   return <div className="app-shell">
-    <aside className="sidebar">
+    <aside className={"sidebar " + (mobileOpen ? "is-open" : "")}>
       <div className="sidebar-brand"><Brand /><PrototypeBadge /></div>
       <div className="nav-label">PRACOVNÍ PROSTOR</div>
       <nav className="main-nav" aria-label="Hlavní navigace">
         {navigation.map(({ label, icon: Icon }) =>
           <button key={label} className={"nav-item " + (active === label ? "is-active" : "")}
-            onClick={() => setActive(label)} aria-current={active === label ? "page" : undefined}>
+            onClick={() => { setActive(label); setMobileOpen(false); }} aria-current={active === label ? "page" : undefined}>
             <Icon size={18} strokeWidth={1.8} /><span>{label}</span>
           </button>
         )}
@@ -50,13 +67,13 @@ export default function App() {
 
     <main className="main-area">
       <header className="topbar">
-        <button className="mobile-menu" aria-label="Navigace"><Menu size={20} /></button>
+        <button className="mobile-menu" aria-label="Otevřít navigaci" aria-expanded={mobileOpen} onClick={() => setMobileOpen(value => !value)}><Menu size={20} /></button>
         <label className="global-search">
           <Search size={18} />
-          <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Vyhledat smlouvu, organizaci nebo IČO…" aria-label="Globální vyhledávání" />
+          <input ref={searchRef} value={query} onChange={e => setQuery(e.target.value)} placeholder="Vyhledat smlouvu, organizaci nebo IČO…" aria-label="Globální vyhledávání" />
           <kbd>Ctrl K</kbd>
         </label>
-        <div className="topbar-meta"><span>ČESKÁ REPUBLIKA · VEŘEJNÁ DATA</span><button aria-label="Nápověda"><CircleHelp size={19} /></button></div>
+        <div className="topbar-meta"><span className="country-context"><img src="/czech-flag.svg" alt="" /> ČESKÁ REPUBLIKA · VEŘEJNÁ DATA</span><button aria-label="Nápověda"><CircleHelp size={19} /></button></div>
       </header>
 
       <div className="content">
