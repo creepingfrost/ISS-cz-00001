@@ -16,7 +16,7 @@ function PrototypeBadge() {
 
 function Brand() {
   return <div className="brand-lockup">
-    <div className="brand-symbol"><Landmark size={21} strokeWidth={2} /></div>
+    <img className="brand-symbol-image" src="/iss-cz-mark.svg" alt="" />
     <div className="brand-copy"><strong>ISS-CZ</strong><span>OPEN CONTRACTS INTELLIGENCE</span></div>
   </div>;
 }
