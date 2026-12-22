@@ -14,7 +14,8 @@ const clean = (v: unknown): string | null => {
 };
 const find = (o: any, names: string[]): unknown => {
   if (!o || typeof o !== "object") return undefined;
-  for (const [k,v] of Object.entries(o)) if (names.includes(k.toLowerCase())) return v;
+  const aliases = new Set(names.map(name => name.toLowerCase()));
+  for (const [k,v] of Object.entries(o)) if (aliases.has(k.toLowerCase())) return v;
   return undefined;
 };
 const scalar = (o:any,names:string[]) => {
