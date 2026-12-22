@@ -1,6 +1,3 @@
-import { createHash } from "node:crypto";
-import { createWriteStream } from "node:fs";
-import { mkdir, rm } from "node:fs/promises";
 import { pipeline } from "node:stream/promises";
 import { Readable } from "node:stream";
 import { SaxesParser } from "saxes";
@@ -31,6 +28,7 @@ async function streamRecords(url:string,onRecord:(r:any)=>Promise<void>) {
   const parser=new SaxesParser({xmlns:false});
   const stack:any[]=[];
   let bytes=0, seen=0, chain=Promise.resolve();
+  const decoder=new TextDecoder("utf-8",{fatal:true});
   parser.on("opentag",tag=>stack.push({name:tag.name,attrs:tag.attributes,children:[],text:""}));
   parser.on("text",value=>{if(stack.length)stack[stack.length-1].text+=value;});
   parser.on("cdata",value=>{if(stack.length)stack[stack.length-1].text+=value;});
@@ -48,8 +46,9 @@ async function streamRecords(url:string,onRecord:(r:any)=>Promise<void>) {
   for await (const chunk of Readable.fromWeb(response.body as any)) {
     bytes+=chunk.length;
     if(bytes>MAX_BYTES) throw new Error("Dump překročil bezpečnostní limit 2 GB.");
-    parser.write(chunk.toString("utf8"));
+    parser.write(decoder.decode(chunk,{stream:true}));
   }
+  parser.write(decoder.decode());
   parser.close();
   await chain;
   return {bytes,seen};
