@@ -25,7 +25,7 @@ app.get("/api/contracts", (req,res)=>{
   const from=String(req.query.from??"").slice(0,10), to=String(req.query.to??"").slice(0,10);
   const where=["(c.valid_record IS NULL OR c.valid_record=1)"];
   const params:any={};
-  if(q){where.push("(c.subject LIKE @q OR c.contract_id LIKE @q OR EXISTS(SELECT 1 FROM contract_parties p WHERE p.record_id=c.record_id AND (p.name LIKE @q OR p.ico LIKE @q)))");params.q=`%${q.replace(/[\\%_]/g,"\\$&")}%`;}
+  if(q){where.push("(c.subject LIKE @q ESCAPE '\\' OR c.contract_id LIKE @q ESCAPE '\\' OR EXISTS(SELECT 1 FROM contract_parties p WHERE p.record_id=c.record_id AND (p.name LIKE @q ESCAPE '\\' OR p.ico LIKE @q ESCAPE '\\')))");params.q=`%${q.replace(/[\\%_]/g,"\\$&")}%`;}
   if(Number.isFinite(minValue)){where.push("c.value_czk>=@minValue");params.minValue=minValue;}
   if(Number.isFinite(maxValue)){where.push("c.value_czk<=@maxValue");params.maxValue=maxValue;}
   if(/^\d{4}-\d{2}-\d{2}$/.test(from)){where.push("substr(c.published_at,1,10)>=@from");params.from=from;}
